@@ -1,0 +1,14 @@
+FROM dunglas/frankenphp:latest
+
+# Instala extensões PHP básicas (mbstring é usada pelo seu código)
+RUN install-php-extensions mbstring
+
+WORKDIR /app
+
+# Copia todo o projeto para dentro do container
+COPY . /app
+
+# Copia o Caddyfile para o local que o FrankenPHP espera
+COPY Caddyfile /etc/frankenphp/Caddyfile
+
+EXPOSE 80

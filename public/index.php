@@ -7,6 +7,7 @@ require_once __DIR__ . '/../app/Core/Controller.php';
 require_once __DIR__ . '/../app/Core/Model.php';
 require_once __DIR__ . '/../app/Core/Database.php';
 require_once __DIR__ . '/../app/Core/Session.php';
+require_once __DIR__ . '/../config/config.php';
 
 // Autoload simples das controllers/models/views
 spl_autoload_register(function (string $class) {

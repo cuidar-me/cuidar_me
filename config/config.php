@@ -1,7 +1,11 @@
 <?php
+
+$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+
 return [
     'app_name' => 'Cuidar.me',
-    'base_url' => 'http://localhost/cuidar-me/public',
+    'base_url' => $scheme . '://' . $host,
     'db' => [
         'host' => $_ENV['DB_HOST'] ?? 'localhost',
         'name' => $_ENV['DB_NAME'] ?? 'cuidarme',
