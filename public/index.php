@@ -10,7 +10,7 @@ require_once __DIR__ . '/../app/Core/Controller.php';
 require_once __DIR__ . '/../app/Core/Model.php';
 require_once __DIR__ . '/../app/Core/Database.php';
 require_once __DIR__ . '/../app/Core/Session.php';
-require_once __DIR__ . '/../config/config.php';
+$config = require __DIR__ . '/../config/config.php';
 
 // Autoload simples das controllers/models/views
 spl_autoload_register(function (string $class) {
@@ -22,4 +22,15 @@ spl_autoload_register(function (string $class) {
 
 $router = new Router();
 require_once __DIR__ . '/../routes.php';
-$router->dispatch($_GET['url'] ?? '/');
+
+
+// Pega a rota da query string (XAMPP/.htaccess) ou da URL real (Vercel/Caddy)
+$uri = $_GET['url'] ?? parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+// Remove a barra inicial e o subdiretório /cuidar-me/public se existir
+$uri = ltrim($uri, '/');
+$basePath = parse_url($config['base_url'], PHP_URL_PATH);
+if ($basePath && strpos($uri, ltrim($basePath, '/')) === 0) {
+    $uri = substr($uri, strlen(ltrim($basePath, '/')));
+    $uri = ltrim($uri, '/');
+}
+$router->dispatch('/' . $uri);
